@@ -1,0 +1,3 @@
+go to http://localhost/01_module_b/login
+go to http://localhost/01_module_b/publicProducts // Filter publicProducts
+go to http://localhost/01_module_b/verifyGTINs // Verify GTINS
