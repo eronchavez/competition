@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Product Management System</title>
+</head>
+<body style="text-align: center">
+    
+
+    <header>
+        <div style="text-align: center">
+          
+            <a  href="#" id="en-link">EN</a> |
+            <a  href="#" id="fr-link">FR</a>
+        </div>
+    </header>
+
+    <main>
+            <h1>{{$product->company?->name}}</h1>
+            <h2 id="product-name">{{$product->name}}</h2>
+            <img src="{{ $product->image ? asset('public/images/' . $product->image) : asset('public/images/placeholder.jpg') }}" alt="Product Image" width="80%">
+            <p>{{$product->gtin}}</p>
+            <p id="product-description">{{$product->description}}</p>
+            <p>Weight: {{$product->gross_weight}} {{$product->weight_unit}}</p>
+            <p>Net Content: {{$product->net_weight}} {{$product->weight_unit}}</p>
+            <p>Category: {{$product->category?->name}}</p>
+    </main>
+
+    <script>
+        let lang = 'en';
+
+        document.getElementById('en-link').addEventListener(function(event){
+            event.preventDefault();
+            lang = 'en';
+            updateContent();
+            
+        });
+
+        document.getElementById('fr-link').addEventListener(function(event){
+            event.preventDefault();
+            lang = 'fr';
+            updateContent();
+
+        });
+
+        function updateContent()
+        {
+               document.getElementByTagName('html')[0].setAttribute('lang', lang);
+               document.getElementById('product-name').textContent = lang === 'en' ? '{{ $product->name }}' : '{{ $product->french_name }}';
+               document.getElementById('product-description').textContent = lang === 'en' ? '{{ $product->description }}' : '{{ $product->french_description }}';
+        }
+
+     
+
+    </script>
+</body>
+</html>
