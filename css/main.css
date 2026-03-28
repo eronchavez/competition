@@ -1,0 +1,125 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.app{
+    display: flex;
+    flex-direction: column;
+    height: 100vh ;
+    padding: 1em;
+}
+
+header{
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    background-color: #ccc;
+    border-bottom: 1px solid black;
+}
+
+#mainContent{
+    flex: 1;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+
+nav{
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background-color: #ccc;
+    border-top: 1px solid black;
+}
+
+.nav-btn{
+    flex: 1;
+    background-color: none;
+    border: none;
+    padding: 0.75rem;
+    cursor: pointer;
+
+}
+
+.nav-btn.active{
+    background-color: blue;
+    color: white;
+}
+
+#backBtn{
+    font-size: 2rem;
+    width: 50px;
+}
+
+.carpark-card{
+    margin-bottom: 1em;
+    padding-bottom: 1em;
+    border-bottom: 1px solid black;
+}
+
+.travel-btn{
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+}
+
+.travel-dialog{
+    margin: auto;
+}
+
+
+.weatherContainer{
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: X mandatory;
+    
+   
+}
+
+.weather{
+    display: flex;
+    scroll-snap-align: center;
+    border: 1px solid black;
+    padding: 1em;
+    margin: 1em;
+    text-align: center;
+    justify-content: center;
+
+}
+
+.weather-card svg{
+    height: 500px;
+    width: 200px;
+    margin: 2em 2em;
+    transition: all 0.2s ease-in;
+
+}
+
+
+.weather-card svg:hover{
+    stroke-color: #1c3e60;
+    stroke-width: 1;
+    fill: none;
+    animation:  animation-weather 2s ease;
+}
+    
+
+@keyframes animation-weather {
+  from {
+        stroke-dasharray: 50;
+        stroke-dashoffset: 200;
+  }
+
+  to {
+        stroke-dasharray: 200;
+        stroke-dashoffset: 0;
+  }
+}
+ 
